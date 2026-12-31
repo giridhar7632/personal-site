@@ -1,6 +1,3 @@
-// Small interactions for the home page and the About page. All of them are optional: without this
-// script the portrait is a plain black and white photo and the projects are plain links.
-//
 // 1. The portrait is printed as halftone dots by a small WebGL shader. Under the cursor the dots take
 //    the photo's real colors, so it stays halftone while it shows color.
 // 2. The projects: hovering or focusing a row shows a screenshot of that project beside the cursor.
@@ -10,8 +7,8 @@ const still = matchMedia('(prefers-reduced-motion: reduce)');
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
 // ---- Halftone ---------------------------------------------------------------
-// The photo is printed as ink dots on a rotated grid, sized by tone. Inside the hover circle the dots take
-// the photo's real colors. One photo drives both the dot sizes and the colors, so nothing can drift apart.
+// The photo is printed as ink dots on a rotated grid, sized by tone. Inside the hover circle each dot takes
+// the photo's color at that spot. One photo drives both the sizes and the colors.
 // Colors of the ink and the paper come from the page's --ink and --paper.
 
 const VS = 'attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
@@ -23,7 +20,6 @@ uniform vec2 res, mouse;
 uniform float cell, dark, k;
 uniform vec3 ink, paper;
 const vec3 W = vec3(.299, .587, .114);
-const float SAT = 1.0;
 void main(){
 	vec2 px = v * res;
 	float ca = cos(.52), sa = sin(.52);
@@ -37,25 +33,13 @@ void main(){
 	float l = clamp((g - .5) * 1.3 + .6, 0., 1.);
 	// Light theme: dark ink on paper, so dots grow where the photo is dark.
 	// Dark theme: light ink on dark paper, so dots grow where the photo is light.
-	float rest = mix(1. - l, l * .9, dark);
-
-	// Under the cursor the dots take the photo's real colors. The eye averages a dot with the paper
-	// around it, so the dots swell a little there (less paper in the mix) and each one is colored to
-	// make that average come out as the photo's hue at the brightness the resting picture has.
-	float R = res.x * .42;
-	float reveal = k * (1. - smoothstep(R * .5, R, length(at - mouse * res)));
-	float cover = mix(rest, min(rest * 1.2, .8), reveal);
+	float cover = mix(1. - l, l * .9, dark);
 	float r = sqrt(cover) * .66 * cell;
 	float dotm = 1. - smoothstep(r - .8, r + .8, length(q - center));
-
-	vec3 hue = mix(vec3(1.), clamp(tc / max(g, .05), 0., 2.5), SAT);
-	vec3 seen = clamp(mix(paper, ink, rest) * hue, 0., 1.);
-	vec3 dotc = clamp((seen - (1. - cover) * paper) / max(cover, .3), 0., 1.);
-	// A dot cannot absorb green and blue completely without turning pure red, so keep part of the hue in every channel.
-	dotc = max(dotc, tc / max(max(tc.r, tc.g), tc.b) * max(max(dotc.r, dotc.g), dotc.b) * .55);
-	// Very dark spots (hair, eyes) stay ink, because their hue is mostly noise.
-	dotc = mix(ink, dotc, smoothstep(.05, .2, g));
-	gl_FragColor = vec4(mix(paper, mix(ink, dotc, reveal), dotm), 1.);
+	// Under the cursor each dot simply takes the photo's color at that spot.
+	float R = res.x * .42;
+	float reveal = k * (1. - smoothstep(R * .5, R, length(at - mouse * res)));
+	gl_FragColor = vec4(mix(paper, mix(ink, tc, reveal), dotm), 1.);
 }`;
 
 function cssColor(el: Element, name: string): [number, number, number] {
