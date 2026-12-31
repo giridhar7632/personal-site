@@ -1,0 +1,12 @@
+<p class="label post-meta">
+	<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+	<span aria-hidden="true">·</span>
+	<span>{{ .ReadingTime }} min read</span>
+	{{- with .GetTerms "tags" }}
+	<span aria-hidden="true">·</span>
+	<span class="post-meta__tags">
+		<span class="visually-hidden">Tags:</span>
+		{{- range $i, $t := . }}{{ if $i }}, {{ end }}<a href="{{ $t.RelPermalink }}">{{ $t.LinkTitle }}</a>{{ end -}}
+	</span>
+	{{- end }}
+</p>

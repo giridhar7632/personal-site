@@ -1,0 +1,119 @@
+{{ define "main" }}
+{{- $site := hugo.Data.site -}}
+{{- $products := hugo.Data.products -}}
+{{- $posts := partial "all-posts.html" . -}}
+
+{{- /* Lately on GitHub: the newest public repos, read at build time. Forks, archived repos and the
+       names in site.yaml are skipped. If GitHub can't be reached, the section is left out. */ -}}
+{{- $lately := slice -}}
+{{- with try (resources.GetRemote (printf "https://api.github.com/users/%s/repos?per_page=100&sort=pushed" $site.github_user)) -}}
+	{{- if not .Err -}}
+		{{- with .Value -}}
+			{{- $repos := .Content | transform.Unmarshal -}}
+			{{- if reflect.IsSlice $repos -}}
+				{{- range $repos -}}
+					{{- if and (not .fork) (not .archived) (not (in $site.lately_exclude .name)) (lt (len $lately) $site.lately_count) -}}
+						{{- $lately = $lately | append (dict "name" .name "url" .html_url "language" .language "date" (time.AsTime .pushed_at)) -}}
+					{{- end -}}
+				{{- end -}}
+			{{- end -}}
+		{{- end -}}
+	{{- end -}}
+{{- end -}}
+
+<section class="hero" aria-labelledby="hero-title">
+	<div class="wrap hero__grid">
+		<div class="hero__say">
+			<h1 id="hero-title">{{ $site.headline | markdownify }}</h1>
+			<p class="hero__lead">{{ $site.lead | markdownify }}</p>
+		</div>
+		{{- with resources.Get "images/me-bnw.png" }}
+		{{- $mono := . }}
+		{{- $a := $mono.Fill "320x320 webp q82" }}{{ $b := $mono.Fill "640x640 webp q82" }}
+		{{- with resources.Get "images/me.png" }}{{ $tex := .Fill "640x640 jpg q88" }}
+		<figure class="portrait" data-portrait data-texture="{{ $tex.RelPermalink }}" data-cell="2">
+			<div class="portrait__frame">
+				<img class="portrait__base" src="{{ $b.RelPermalink }}" srcset="{{ $a.RelPermalink }} 320w, {{ $b.RelPermalink }} 640w" sizes="(min-width: 48rem) 16rem, 8rem" width="{{ $b.Width }}" height="{{ $b.Height }}" alt="Portrait of {{ $site.name }}" fetchpriority="high" decoding="async" />
+				<canvas aria-hidden="true"></canvas>
+			</div>
+		</figure>
+		{{- end }}
+		{{- end }}
+	</div>
+</section>
+
+{{- with $lately }}
+<section class="wrap lately" aria-labelledby="lately-title">
+	<h2 class="label" id="lately-title">Lately on GitHub</h2>
+	<ul role="list">
+		{{- range . }}
+		<li>
+			<a href="{{ .url }}" rel="noopener" target="_blank">{{ .name }}{{ partial "arrow.html" "ne" }}</a>
+			<span class="label">{{ with .language }}{{ . }} · {{ end }}{{ .date.Format "Jan 2006" }}</span>
+		</li>
+		{{- end }}
+	</ul>
+</section>
+{{- end }}
+
+<div class="wrap contents">
+	<section id="made" aria-labelledby="made-title">
+		<h2 id="made-title">Made</h2>
+		<ul class="rows" role="list">
+			{{- range $products }}
+			{{- $shot := resources.Get (printf "images/products/%s.png" .slug) }}
+			<li>
+				<a href="/work/{{ .slug }}/"{{ with $shot }}{{ $t := .Fill "640x360 webp q80" }} data-preview-src="{{ $t.RelPermalink }}"{{ end }}>
+					<b>{{ .title }}{{ partial "arrow.html" "e" }}</b>
+					<span class="desc">{{ .line }}</span>
+					<span class="label">{{ .year }}</span>
+				</a>
+			</li>
+			{{- end }}
+		</ul>
+		<p class="more"><a href="{{ (index $site.socials 0).url }}" rel="noopener" target="_blank">All code on GitHub{{ partial "arrow.html" "ne" }}</a></p>
+	</section>
+
+	<section id="writing" aria-labelledby="writing-title">
+		<h2 id="writing-title">Writing</h2>
+		<ul class="rows" role="list">
+			{{- range first 2 $posts }}
+			<li>
+				<a href="{{ .url }}"{{ if .external }} rel="noopener" target="_blank"{{ end }}>
+					<b>{{ .title }}{{ partial "arrow.html" (cond .external "ne" "e") }}</b>
+					{{- with .desc }}<span class="desc">{{ . }}</span>{{ end }}
+					<span class="label">{{ .date.Format "Jan 2006" }}</span>
+				</a>
+			</li>
+			{{- end }}
+			{{- $college := hugo.Data.writings }}
+			{{- $pubs := slice }}{{ range $college }}{{ $pubs = $pubs | append .publication }}{{ end }}
+			<li>
+				<a href="/writing/">
+					<b>Articles for other publications{{ partial "arrow.html" "e" }}</b>
+					<span class="desc">Written in college for {{ delimit (uniq $pubs) ", " " and " }}.</span>
+					<span class="label">{{ len $college }} articles</span>
+				</a>
+			</li>
+		</ul>
+		<p class="more"><a href="/blog/">All writing, on the blog{{ partial "arrow.html" "e" }}</a></p>
+	</section>
+</div>
+
+<section class="wrap close" id="contact" aria-labelledby="contact-title">
+	<h2 class="visually-hidden" id="contact-title">Contact</h2>
+	{{- $links := $site.socials }}
+	<p class="close__line">Write to me at <a href="mailto:{{ $site.email }}">{{ index (split $site.email "@") 0 }}<wbr />@{{ index (split $site.email "@") 1 }}</a>, or find me on {{ range $i, $s := slice (index $links 0) (index $links 1) (index $links 2) }}{{ if eq $i 2 }} and {{ else if $i }}, {{ end }}<a href="{{ $s.url }}" rel="noopener me" target="_blank">{{ replace $s.name " / Twitter" "" }}</a>{{ end }}.</p>
+	<ul class="close__more label" role="list">
+		<li><a href="{{ $site.resume }}">Resume</a></li>
+		{{- range after 3 $links }}
+		<li><a href="{{ .url }}" rel="noopener me" target="_blank">{{ .name }}</a></li>
+		{{- end }}
+	</ul>
+</section>
+
+{{- /* One floating preview, shared by the project rows. Decorative: each row already names its project. */}}
+<div class="preview" data-preview aria-hidden="true"><img alt="" width="640" height="360" /></div>
+{{ end }}
+
+{{ define "scripts" }}{{ partial "main-script.html" . }}{{ end }}

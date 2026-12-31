@@ -1,0 +1,8 @@
+{{- /* Arrow icon. Context: "ne" (outbound link), "e" (goes to a page on this site) or "w" (back). The fonts' Latin subset has no arrow glyphs. */ -}}
+{{- if eq . "ne" -}}
+<svg class="arrow arrow--ne" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 9.5 9.5 2.5M4 2.5h5.5V8" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="square"/></svg>
+{{- else if eq . "w" -}}
+<svg class="arrow arrow--w" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M10 6H2.5M6 2.5 2.5 6 6 9.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="square"/></svg>
+{{- else -}}
+<svg class="arrow arrow--e" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 6h7.5M6 2.5 9.5 6 6 9.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="square"/></svg>
+{{- end -}}

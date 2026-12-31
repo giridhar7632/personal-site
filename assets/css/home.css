@@ -1,0 +1,309 @@
+/* ==========================================================================
+   Home: your sentence and portrait, then what you made and wrote, then contact.
+   ========================================================================== */
+
+/* ---- Hero ------------------------------------------------------------ */
+
+.hero__grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) clamp(8rem, 19vw, 16rem);
+	gap: var(--space-m) clamp(1.5rem, 5vw, 5rem);
+	align-items: start;
+	padding-block: clamp(2rem, 7vw, 6rem) clamp(3rem, 8vw, 6rem);
+}
+
+.hero h1 {
+	font-family: var(--font-display);
+	font-size: clamp(2.25rem, 1.2rem + 4.6vw, 5.25rem);
+	font-weight: 400;
+	line-height: 1.04;
+	letter-spacing: -0.012em;
+	text-wrap: pretty;
+}
+
+.hero h1 a {
+	text-decoration-thickness: 0.045em;
+	text-underline-offset: 0.1em;
+}
+
+.hero__lead {
+	max-width: 34ch;
+	margin-top: clamp(1.25rem, 2.5vw, 2rem);
+	color: var(--muted);
+	font-family: var(--font-display);
+	font-size: clamp(1.375rem, 1rem + 1.5vw, 2.125rem);
+	line-height: 1.2;
+}
+
+.hero__lead a {
+	color: var(--ink);
+	text-underline-offset: 0.12em;
+}
+
+/* ---- Portrait (shared styles are in portrait.css) -------------------------- */
+
+.hero .portrait {
+	margin-top: 0.6rem;
+}
+
+/* ---- Lately on GitHub --------------------------------------------------- */
+
+.lately {
+	position: relative;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: var(--space-2xs) clamp(1.5rem, 4vw, 3rem);
+	padding-block: var(--space-m);
+}
+
+.lately::before {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: var(--page-x);
+	right: var(--page-x);
+	border-top: 1px solid var(--rule);
+}
+
+.lately ul {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-2xs) var(--space-l);
+}
+
+.lately li {
+	display: flex;
+	align-items: baseline;
+	gap: 0.6rem;
+}
+
+.lately .arrow {
+	margin-left: 0.35em;
+	color: var(--muted);
+}
+
+/* ---- Project preview (follows the cursor over a project row) ------------- */
+
+.preview {
+	position: fixed;
+	top: 0;
+	left: 0;
+	z-index: 30;
+	width: min(22rem, 42vw);
+	aspect-ratio: 16 / 9;
+	overflow: hidden;
+	border-radius: 6px;
+	background: var(--paper-2);
+	box-shadow: 0 18px 50px -18px rgb(0 0 0 / 0.45);
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.18s ease;
+}
+
+.preview.is-on {
+	opacity: 1;
+}
+
+.preview img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+@media (hover: none), (pointer: coarse) {
+	.preview {
+		display: none;
+	}
+}
+
+/* ---- Made and Writing -------------------------------------------------- */
+
+.contents,
+.close {
+	position: relative;
+}
+
+.contents::before,
+.close::before {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: var(--page-x);
+	right: var(--page-x);
+	border-top: 1px solid var(--ink);
+}
+
+.contents {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--space-xl) clamp(2.5rem, 6vw, 6rem);
+	padding-block: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.contents h2 {
+	margin-bottom: var(--space-s);
+	font-family: var(--font-display);
+	font-size: clamp(1.75rem, 3vw, 2.5rem);
+	font-weight: 400;
+	line-height: 1;
+}
+
+.rows li + li {
+	border-top: 1px solid var(--rule);
+}
+
+.rows a {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	gap: 0.1rem 1.25rem;
+	padding-block: 0.8rem;
+	text-decoration: none;
+}
+
+.rows b {
+	font-weight: 550;
+}
+
+.rows .arrow {
+	margin-left: 0.4em;
+	color: var(--muted);
+	transition:
+		translate var(--dur-1) ease,
+		color var(--dur-1) ease;
+}
+
+.rows .desc {
+	grid-column: 1;
+	color: var(--muted);
+}
+
+.rows .label {
+	grid-column: 2;
+	grid-row: 1;
+	text-align: right;
+}
+
+.rows .desc.label {
+	grid-column: 1;
+	grid-row: 2;
+	text-align: left;
+}
+
+.rows__empty {
+	padding-block: 0.8rem;
+	color: var(--muted);
+}
+
+@media (hover: hover) {
+	.rows a:hover b {
+		color: var(--accent);
+	}
+
+	.rows a:hover .arrow--e {
+		translate: 0.2rem 0;
+		color: var(--accent);
+	}
+
+	.rows a:hover .arrow--ne {
+		translate: 0.15rem -0.15rem;
+		color: var(--accent);
+	}
+}
+
+.more {
+	margin-top: var(--space-s);
+}
+
+.more .arrow {
+	margin-left: 0.4em;
+}
+
+/* ---- Contact ---------------------------------------------------------- */
+
+.close {
+	padding-block: clamp(3.5rem, 9vw, 7rem) 0;
+	margin-top: clamp(1rem, 3vw, 2rem);
+}
+
+.close__line {
+	max-width: 24ch;
+	font-family: var(--font-display);
+	font-size: clamp(2rem, 1rem + 4.2vw, 4.25rem);
+	line-height: 1.06;
+	text-wrap: pretty;
+}
+
+.close__line a {
+	text-decoration-thickness: 0.045em;
+	text-underline-offset: 0.1em;
+}
+
+.close__more {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-3xs) var(--space-m);
+	margin-top: var(--space-l);
+}
+
+.close__more a {
+	color: inherit;
+}
+
+/* ---- Small screens ----------------------------------------------------- */
+
+@media (max-width: 760px) {
+	.hero__grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.portrait {
+		grid-row: 1;
+		width: 7.5rem;
+		margin: 0;
+	}
+
+	.contents {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+/* ---- Motion ----------------------------------------------------------------
+   Everything here is off when the visitor prefers reduced motion. The name is not animated,
+   so the page is readable at once. */
+
+@media (prefers-reduced-motion: no-preference) {
+	@keyframes rise {
+		from {
+			opacity: 0;
+			translate: 0 0.75rem;
+		}
+		to {
+			opacity: 1;
+			translate: 0 0;
+		}
+	}
+
+	.hero__lead,
+	.portrait,
+	.lately,
+	.contents {
+		animation: rise 0.9s var(--ease-out) both;
+	}
+
+	.hero__lead {
+		animation-delay: 0.1s;
+	}
+
+	.portrait {
+		animation-delay: 0.18s;
+	}
+
+	.lately {
+		animation-delay: 0.28s;
+	}
+
+	.contents {
+		animation-delay: 0.36s;
+	}
+}

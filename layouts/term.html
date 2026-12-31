@@ -1,0 +1,11 @@
+{{ define "main" }}
+<div class="wrap blog">
+	<header class="blog-header">
+		<p class="label blog-header__eyebrow"><a href="/blog/">Blog</a> <span aria-hidden="true">/</span> <a href="/blog/tags/">Tags</a></p>
+		<h1 class="blog-header__title">{{ .LinkTitle }}</h1>
+	</header>
+	{{- $items := slice -}}
+	{{- range .Pages.ByDate.Reverse }}{{ $items = $items | append (dict "title" .Title "url" .RelPermalink "date" .Date "source" "" "external" false) }}{{ end -}}
+	{{ partial "post-list.html" $items }}
+</div>
+{{ end }}

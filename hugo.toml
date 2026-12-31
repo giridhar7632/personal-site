@@ -1,0 +1,71 @@
+baseURL = 'https://giridhar.pages.dev/'
+locale = 'en-US'
+title = 'Giridhar Talla'
+enableRobotsTXT = true
+disableHugoGeneratorInject = true
+summaryLength = 40
+
+[params]
+  description = "Giridhar Talla is a software engineer at HeroFinCorp building fintech systems. Outside work he builds and ships his own apps, joins hackathons and writes about code."
+  tagline = "Software engineer who builds and ships his own apps"
+  author = 'Giridhar Talla'
+  ogImage = '/og-image.png'
+  # A post shows its table of contents once it has at least this many headings.
+  tocMinHeadings = 3
+
+[permalinks.page]
+  blog = '/blog/:slugorcontentbasename/'
+  work = '/work/:slug/'
+[permalinks.taxonomy]
+  tags = '/blog/tags/'
+[permalinks.term]
+  tags = '/blog/tags/:slug/'
+
+[taxonomies]
+  tag = 'tags'
+
+[markup]
+  [markup.highlight]
+    noClasses = false
+    codeFences = true
+    guessSyntax = false
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 3
+    ordered = false
+  [markup.goldmark.parser.attribute]
+    block = true
+
+# Feeds live at /rss.xml (all posts) and /blog/rss.xml, which keeps the old /rss.xml link working.
+[outputFormats.rss]
+  baseName = 'rss'
+
+[mediaTypes.'text/cloudflare']
+  suffixes = ['']
+  delimiter = ''
+
+[outputFormats.headers]
+  mediaType = 'text/cloudflare'
+  baseName = '_headers'
+  isPlainText = true
+  notAlternative = true
+
+[outputs]
+  home = ['html', 'rss', 'headers']
+  section = ['html', 'rss']
+  taxonomy = ['html']
+  term = ['html']
+
+[sitemap]
+  changeFreq = 'monthly'
+
+[minify.tdewolff.html]
+  keepWhitespace = false
+
+[build]
+  [build.buildStats]
+    enable = false
+
+# Remote feeds (Medium) are re-read at most once an hour.
+[caches.getresource]
+  maxAge = '1h'

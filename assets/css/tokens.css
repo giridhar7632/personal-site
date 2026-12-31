@@ -1,0 +1,119 @@
+/* ==========================================================================
+   Design tokens. Every color, size, duration and easing used by the site
+   lives here. Components reference roles, never raw values.
+   Fonts: Instrument Serif (display), Geist (text), Geist Mono (facts). All SIL OFL.
+   ========================================================================== */
+
+@font-face {
+	font-family: 'Instrument Serif';
+	src: url('/fonts/instrument-serif.woff2') format('woff2');
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Instrument Serif';
+	src: url('/fonts/instrument-serif-italic.woff2') format('woff2');
+	font-weight: 400;
+	font-style: italic;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Geist';
+	src: url('/fonts/geist.woff2') format('woff2');
+	font-weight: 100 900;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Geist Mono';
+	src: url('/fonts/geist-mono.woff2') format('woff2');
+	font-weight: 100 900;
+	font-style: normal;
+	font-display: swap;
+}
+
+/* Metric-matched fallbacks keep text from jumping when the web fonts arrive. */
+@font-face {
+	font-family: 'Instrument Serif Fallback';
+	src: local('Georgia'), local('Times New Roman');
+	size-adjust: 88%;
+	ascent-override: 108%;
+	descent-override: 32%;
+	line-gap-override: 0%;
+}
+
+@font-face {
+	font-family: 'Geist Fallback';
+	src: local('Helvetica Neue'), local('Arial');
+	size-adjust: 100%;
+	ascent-override: 92%;
+	descent-override: 24%;
+	line-gap-override: 0%;
+}
+
+:root {
+	color-scheme: light;
+
+	/* ---- Color roles ---- */
+	--paper: #f7f5f0;
+	--paper-2: #ece8df;
+	--ink: #161513;
+	--muted: #6a655d;
+	--rule: #dcd7cd;
+	--accent: #c43d24;
+	--selection: #f3c9bf;
+	--dot: #3f8a4f;
+
+	/* ---- Type ---- */
+	--font-display: 'Instrument Serif', 'Instrument Serif Fallback', Georgia, serif;
+	--font-text: 'Geist', 'Geist Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif;
+	--font-mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+	--step--1: 0.8125rem;
+	--step-0: 1rem;
+	--step-1: clamp(1.125rem, 1.05rem + 0.3vw, 1.3125rem);
+	--step-2: clamp(1.375rem, 1.2rem + 0.8vw, 1.875rem);
+	--step-3: clamp(1.75rem, 1.4rem + 1.6vw, 2.75rem);
+	--step-4: clamp(2.25rem, 1.5rem + 3.4vw, 5.25rem);
+	--step-5: clamp(3.5rem, 2rem + 7vw, 9rem);
+
+	--leading-body: 1.65;
+	--leading-snug: 1.2;
+
+	/* ---- Space ---- */
+	--space-3xs: 0.25rem;
+	--space-2xs: 0.5rem;
+	--space-xs: 0.75rem;
+	--space-s: 1rem;
+	--space-m: 1.5rem;
+	--space-l: clamp(2rem, 1.6rem + 2vw, 3rem);
+	--space-xl: clamp(3rem, 2.2rem + 4vw, 5.5rem);
+	--space-2xl: clamp(4.5rem, 3rem + 7.5vw, 9rem);
+
+	/* ---- Layout ---- */
+	--page-x: clamp(1.25rem, 4vw, 4rem);
+	--gutter: clamp(1rem, 0.5rem + 2vw, 2.5rem);
+	--measure: 66ch;
+	--max-width: 76rem;
+
+	/* ---- Motion ---- */
+	--ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+	--dur-1: 160ms;
+	--dur-2: 320ms;
+}
+
+[data-theme='dark'] {
+	color-scheme: dark;
+	--paper: #151412;
+	--paper-2: #201e1b;
+	--ink: #ece8df;
+	--muted: #a29c91;
+	--rule: #2e2c28;
+	--accent: #ef6a4c;
+	--selection: #5a2a20;
+	--dot: #6fc283;
+}

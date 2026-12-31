@@ -1,0 +1,64 @@
+/* ==========================================================================
+   About: your photo in color and your own words, set large.
+   ========================================================================== */
+
+.about__head {
+	padding-block: clamp(1.5rem, 5vw, 4rem) clamp(1.5rem, 4vw, 3rem);
+}
+
+.about__head h1 {
+	font-family: var(--font-display);
+	font-size: clamp(3.25rem, 1rem + 9vw, 9rem);
+	font-weight: 400;
+	line-height: 0.9;
+	letter-spacing: -0.02em;
+}
+
+.about__grid {
+	display: grid;
+	grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
+	gap: var(--space-l) clamp(2rem, 6vw, 6rem);
+	align-items: start;
+	padding-bottom: var(--space-xl);
+}
+
+.about__grid > .portrait {
+	max-width: 22rem;
+}
+
+.about__text {
+	max-width: 36rem;
+	font-family: var(--font-display);
+	font-size: clamp(1.5rem, 1rem + 1.6vw, 2.25rem);
+	line-height: 1.22;
+}
+
+.about__text p + p {
+	margin-top: 1em;
+}
+
+.about__text a {
+	text-decoration-thickness: 0.045em;
+	text-underline-offset: 0.1em;
+}
+
+.about__links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-3xs) var(--space-m);
+	margin-top: var(--space-l);
+}
+
+.about__links a {
+	color: inherit;
+}
+
+@media (max-width: 760px) {
+	.about__grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.about__grid > .portrait {
+		max-width: 16rem;
+	}
+}

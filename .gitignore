@@ -1,0 +1,14 @@
+node_modules
+# Hugo
+/public
+/resources/_gen
+.hugo_build.lock
+# OS / editor
+.DS_Store
+Thumbs.db
+# Env
+.env
+.env.*
+!.env.example
+# Leftover build output from an older version of the site
+/.svelte-kit

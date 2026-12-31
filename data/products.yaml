@@ -1,0 +1,27 @@
+# Things I've made, newest first. Every product has a page at /work/<slug>/ (content/work/<slug>.md).
+# A screenshot named <slug>.png in assets/images/products/ shows on that page and in the hover preview.
+- title: hypr-app
+  slug: hypr-app
+  year: 2025
+  line: Turns the mood of news and social posts into a trading signal.
+  page: true
+- title: FormUlate
+  slug: formulate
+  year: 2024
+  line: Forms from a sentence. Describe a form in plain language, get a shareable form page.
+  page: true
+- title: Farmware
+  slug: farmware
+  year: 2024
+  line: Soil moisture from satellite imagery. Built in a 48-hour hackathon with a team.
+  page: true
+- title: hobit
+  slug: hobit
+  year: 2024
+  line: Tracks bite-sized habits and reminds you.
+  page: true
+- title: Scrapbook
+  slug: scrapbook
+  year: 2021
+  line: A private place for daily memories.
+  page: true

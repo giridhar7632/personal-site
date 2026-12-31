@@ -1,0 +1,13 @@
+{{- /* Title and date rows. Context: a slice of items from all-posts.html. */ -}}
+<ol class="post-list" role="list">
+	{{- range . }}
+	<li class="post-list__item">
+		<a class="post-list__link" href="{{ .url }}"{{ if .external }} rel="noopener" target="_blank"{{ end }}>
+			<span class="post-list__title">{{ .title }}{{ if .external }}{{ partial "arrow.html" "ne" }}{{ end }}</span>
+			<span class="label post-list__date">
+				{{- with .source }}{{ . }} · {{ end }}<time datetime="{{ .date.Format "2006-01-02" }}">{{ .date.Format "Jan 02" }}</time>
+			</span>
+		</a>
+	</li>
+	{{- end }}
+</ol>

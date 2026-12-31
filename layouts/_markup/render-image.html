@@ -1,0 +1,22 @@
+{{- /* Responsive WebP for page-bundle or assets/ images; plain <img> for anything else. */ -}}
+{{- $u := urls.Parse .Destination -}}
+{{- $img := "" -}}
+{{- if not $u.IsAbs -}}
+	{{- $img = or (.PageInner.Resources.Get $u.Path) (resources.Get (strings.TrimPrefix "/" $u.Path)) -}}
+{{- end -}}
+{{- if and $img (in (slice "jpeg" "png" "webp") $img.MediaType.SubType) -}}
+	{{- $widths := slice 720 1440 -}}
+	{{- $srcset := slice -}}
+	{{- $largest := "" -}}
+	{{- range $widths -}}
+		{{- if le . $img.Width -}}
+			{{- $r := $img.Resize (printf "%dx webp q80" .) -}}
+			{{- $srcset = $srcset | append (printf "%s %dw" $r.RelPermalink .) -}}
+			{{- $largest = $r -}}
+		{{- end -}}
+	{{- end -}}
+	{{- if not $largest }}{{ $largest = $img.Process "webp q80" }}{{ $srcset = slice (printf "%s %dw" $largest.RelPermalink $largest.Width) }}{{ end -}}
+	<img src="{{ $largest.RelPermalink }}" srcset="{{ delimit $srcset ", " }}" sizes="(min-width: 50rem) 44rem, 100vw" width="{{ $largest.Width }}" height="{{ $largest.Height }}" alt="{{ .PlainText }}" loading="lazy" decoding="async" />
+{{- else -}}
+	<img src="{{ .Destination | safeURL }}" alt="{{ .PlainText }}" loading="lazy" decoding="async" />
+{{- end -}}

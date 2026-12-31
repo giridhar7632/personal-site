@@ -1,0 +1,11 @@
+{{- /* Every post as one list, newest first: posts on this site plus the selected posts in
+       data/posts.yaml. Each item has title, url, date, year, source and external. */ -}}
+{{- $all := slice -}}
+{{- range where site.RegularPages "Section" "blog" -}}
+	{{- $all = $all | append (dict "title" .Title "desc" (.Description | default "") "url" .RelPermalink "date" .Date "year" (.Date.Format "2006") "source" "" "external" false) -}}
+{{- end -}}
+{{- range (or hugo.Data.posts slice) -}}
+	{{- $d := time.AsTime .date -}}
+	{{- $all = $all | append (dict "title" .title "desc" (.description | default "") "url" .url "date" $d "year" ($d.Format "2006") "source" (.source | default "") "external" true) -}}
+{{- end -}}
+{{- return (sort $all "date" "desc") -}}

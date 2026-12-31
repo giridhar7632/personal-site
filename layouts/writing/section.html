@@ -1,0 +1,20 @@
+{{ define "main" }}
+{{- $college := hugo.Data.writings -}}
+<div class="wrap blog">
+	<header class="blog-header">
+		<p class="label blog-header__eyebrow"><a href="/blog/">Blog</a></p>
+		<h1 class="blog-header__title blog-header__title--long">{{ .Title }}</h1>
+		{{ with .Content }}<div class="blog-header__intro">{{ . }}</div>{{ end }}
+	</header>
+	<ol class="post-list post-list--top" role="list">
+		{{- range $college }}
+		<li class="post-list__item">
+			<a class="post-list__link" href="{{ .link }}" rel="noopener" target="_blank">
+				<span class="post-list__title">{{ .title }}{{ partial "arrow.html" "ne" }}</span>
+				<span class="label post-list__date">{{ .publication }}</span>
+			</a>
+		</li>
+		{{- end }}
+	</ol>
+</div>
+{{ end }}

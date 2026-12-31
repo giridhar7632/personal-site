@@ -1,0 +1,44 @@
+{{ define "main" }}
+{{- $shot := resources.Get (printf "images/products/%s.png" .File.ContentBaseName) -}}
+{{- $siblings := where site.RegularPages "Section" "work" -}}
+{{- $next := "" -}}
+{{- range $siblings.ByWeight }}{{ if gt .Weight $.Weight }}{{ if not $next }}{{ $next = . }}{{ end }}{{ end }}{{ end -}}
+<article class="wrap work">
+	<header class="work__head">
+		<a class="label work__back" href="/#made">{{ partial "arrow.html" "w" }} All projects</a>
+		<div class="work__title">
+			<h1>{{ .Title }}</h1>
+			<p class="work__summary">{{ .Params.summary }}</p>
+		</div>
+		<dl class="work__facts">
+			<div><dt>Year</dt><dd>{{ .Params.year }}</dd></div>
+			{{- with .Params.role }}<div><dt>Role</dt><dd>{{ . }}</dd></div>{{ end }}
+			{{- with .Params.stack }}<div><dt>Stack</dt><dd>{{ delimit . ", " }}</dd></div>{{ end }}
+			<div><dt>Links</dt><dd>
+				{{- range $i, $l := .Params.links }}{{ if $i }} · {{ end }}<a href="{{ $l.url }}" rel="noopener" target="_blank">{{ $l.name }}</a>{{ end -}}
+			</dd></div>
+		</dl>
+	</header>
+
+	{{- with $shot }}
+	{{- $a := .Resize "960x webp q82" }}{{ $b := .Resize "1600x webp q82" }}
+	<img class="work__shot" src="{{ $b.RelPermalink }}" srcset="{{ $a.RelPermalink }} 960w, {{ $b.RelPermalink }} 1600w" sizes="(min-width: 76rem) 70rem, 100vw" width="{{ $b.Width }}" height="{{ $b.Height }}" alt="Screenshot of {{ $.Title }}" decoding="async" />
+	{{- end }}
+
+	<div class="work__body prose">
+		{{ .Content }}
+	</div>
+
+	{{- with $next }}
+	<a class="work__next" href="{{ .RelPermalink }}">
+		<span><span class="label">Next project</span><b>{{ .Title }}</b></span>
+		{{ partial "arrow.html" "e" }}
+	</a>
+	{{- else }}
+	<a class="work__next" href="/#made">
+		<span><span class="label">That's all of them</span><b>Back to the list</b></span>
+		{{ partial "arrow.html" "e" }}
+	</a>
+	{{- end }}
+</article>
+{{ end }}

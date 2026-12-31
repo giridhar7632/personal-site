@@ -1,0 +1,73 @@
+/* ==========================================================================
+   Chroma syntax colors, tuned to the site palette. Two inks on paper:
+   ink for structure, accent blue for literals, muted for comments.
+   ========================================================================== */
+
+.chroma {
+	--syn-keyword: var(--ink);
+	--syn-string: #2b6a3f;
+	--syn-number: #9a4a12;
+	--syn-name: #9b2f1a;
+	--syn-comment: var(--muted);
+	--syn-punct: color-mix(in oklab, var(--ink) 70%, transparent);
+	color: var(--ink);
+}
+
+[data-theme='dark'] .chroma {
+	--syn-string: #9fd3a9;
+	--syn-number: #f0b27a;
+	--syn-name: #f29a84;
+}
+
+/* keywords */
+.chroma :is(.k, .kc, .kd, .kn, .kp, .kr, .kt, .ow) {
+	color: var(--syn-keyword);
+	font-weight: 650;
+}
+
+/* strings */
+.chroma :is(.s, .sa, .sb, .sc, .dl, .sd, .s2, .se, .sh, .si, .sx, .sr, .s1, .ss) {
+	color: var(--syn-string);
+}
+
+/* numbers & constants */
+.chroma :is(.m, .mb, .mf, .mh, .mi, .il, .mo, .no, .bp) {
+	color: var(--syn-number);
+}
+
+/* functions, classes, tags, attributes */
+.chroma :is(.nf, .fm, .nc, .nt, .na, .nb, .nd, .ne, .nx) {
+	color: var(--syn-name);
+}
+
+/* comments */
+.chroma :is(.c, .ch, .cm, .c1, .cs, .cp, .cpf) {
+	color: var(--syn-comment);
+	font-style: italic;
+}
+
+/* punctuation & operators */
+.chroma :is(.p, .o) {
+	color: var(--syn-punct);
+}
+
+/* diffs */
+.chroma .gd {
+	color: #a3302a;
+}
+
+.chroma .gi {
+	color: var(--syn-string);
+}
+
+.chroma .hl {
+	display: block;
+	background: color-mix(in oklab, var(--accent) 12%, transparent);
+}
+
+.chroma .lnt,
+.chroma .ln {
+	margin-right: 1em;
+	color: var(--muted);
+	user-select: none;
+}

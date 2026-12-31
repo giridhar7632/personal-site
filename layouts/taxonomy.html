@@ -1,0 +1,22 @@
+{{ define "main" }}
+<div class="wrap blog">
+	<header class="blog-header">
+		<p class="label blog-header__eyebrow"><a href="/blog/">Blog</a></p>
+		<h1 class="blog-header__title">Tags</h1>
+	</header>
+	{{ with .Pages }}
+	<ul class="tag-index" role="list">
+		{{ range .ByTitle }}
+		<li>
+			<a class="tag-index__link" href="{{ .RelPermalink }}">
+				<span>{{ .LinkTitle }}</span>
+				<span class="label">{{ len .Pages }} {{ cond (eq (len .Pages) 1) "post" "posts" }}</span>
+			</a>
+		</li>
+		{{ end }}
+	</ul>
+	{{ else }}
+	<p class="blog-empty">No tags yet.</p>
+	{{ end }}
+</div>
+{{ end }}

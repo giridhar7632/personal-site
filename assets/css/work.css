@@ -1,0 +1,213 @@
+/* ==========================================================================
+   Case-study pages: a title and sentence, facts beside them, then the story.
+   ========================================================================== */
+
+.work__head {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(14rem, 20rem);
+	gap: var(--space-m) clamp(2rem, 6vw, 6rem);
+	padding-block: clamp(1.5rem, 5vw, 4rem) clamp(2rem, 5vw, 3.5rem);
+}
+
+.work__back {
+	grid-column: 1 / -1;
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5em;
+	width: fit-content;
+	text-decoration: none;
+}
+
+.work__title h1 {
+	font-family: var(--font-display);
+	font-size: clamp(3.25rem, 1rem + 9vw, 9rem);
+	font-weight: 400;
+	line-height: 0.9;
+	letter-spacing: -0.02em;
+	overflow-wrap: anywhere;
+}
+
+.work__summary {
+	max-width: 30ch;
+	margin-top: var(--space-m);
+	font-family: var(--font-display);
+	font-size: clamp(1.375rem, 1rem + 1.4vw, 2.125rem);
+	line-height: 1.2;
+}
+
+.work__facts {
+	align-self: end;
+	display: grid;
+	gap: 0.9rem;
+}
+
+.work__facts div {
+	display: grid;
+	gap: 0.1rem;
+	padding-top: 0.9rem;
+	border-top: 1px solid var(--rule);
+}
+
+.work__facts dt {
+	font-family: var(--font-mono);
+	font-size: var(--step--1);
+	color: var(--muted);
+}
+
+.work__facts dd {
+	margin: 0;
+}
+
+.work__shot {
+	width: 100%;
+	margin-bottom: var(--space-l);
+	border-radius: 4px;
+}
+
+/* ---- Story --------------------------------------------------------------- */
+
+.work__body {
+	display: grid;
+	grid-template-columns: minmax(9rem, 1fr) minmax(0, 2.4fr);
+	column-gap: clamp(2rem, 6vw, 6rem);
+	padding-block: var(--space-m) var(--space-xl);
+	container-type: inline-size;
+}
+
+/* Each section heading sits in the left column. A rule runs across both columns above it. */
+.work__body h2 {
+	position: relative;
+	grid-column: 1;
+	margin-top: var(--space-l);
+	font-family: var(--font-display);
+	font-size: clamp(1.75rem, 3vw, 2.5rem);
+	font-weight: 400;
+	line-height: 1;
+}
+
+.work__body h2::before {
+	content: '';
+	position: absolute;
+	top: calc(var(--space-l) * -1);
+	left: 0;
+	width: 100cqw;
+	border-top: 1px solid var(--rule);
+}
+
+.work__body h2 ~ h2 {
+	margin-top: calc(var(--space-xl) + var(--space-l));
+}
+
+.work__body > :not(h2) {
+	grid-column: 2;
+	max-width: 38rem;
+}
+
+/* The first thing after a heading starts level with it. */
+.work__body h2 + * {
+	margin-top: var(--space-l);
+}
+
+.work__body h2 ~ h2 + * {
+	margin-top: calc(var(--space-xl) + var(--space-l));
+}
+
+.work__body > ol {
+	padding: 0;
+	list-style: none;
+	counter-reset: s;
+}
+
+.work__body > ol li {
+	counter-increment: s;
+	display: grid;
+	grid-template-columns: 2rem minmax(0, 1fr);
+	gap: 1rem;
+	padding-block: 0.85rem;
+	border-top: 1px solid var(--rule);
+}
+
+.work__body > ol li::before {
+	content: counter(s);
+	padding-top: 0.2rem;
+	color: var(--accent);
+	font-family: var(--font-mono);
+	font-size: var(--step--1);
+}
+
+.work__body h3 {
+	margin-top: var(--space-m);
+	font-size: var(--step-0);
+	font-weight: 600;
+}
+
+.work__body h3 + p {
+	margin-top: 0.25rem;
+}
+
+.work__body code {
+	padding: 0.12em 0.32em;
+	border-radius: 3px;
+	background: var(--paper-2);
+	font-family: var(--font-mono);
+	font-size: 0.85em;
+}
+
+.work__body .heading-anchor {
+	display: none;
+}
+
+/* ---- Next ---------------------------------------------------------------- */
+
+.work__next {
+	display: flex;
+	justify-content: space-between;
+	align-items: end;
+	gap: var(--space-s);
+	padding-block: var(--space-xl) 0;
+	border-top: 1px solid var(--ink);
+	text-decoration: none;
+}
+
+.work__next > span {
+	display: grid;
+}
+
+.work__next b {
+	font-family: var(--font-display);
+	font-size: clamp(2.25rem, 1rem + 5vw, 5rem);
+	font-weight: 400;
+	line-height: 1;
+}
+
+.work__next .arrow {
+	width: 1.5rem;
+	height: 1.5rem;
+	margin-bottom: 0.5rem;
+	transition: translate var(--dur-2) var(--ease-out);
+}
+
+@media (hover: hover) {
+	.work__next:hover b {
+		color: var(--accent);
+	}
+
+	.work__next:hover .arrow {
+		translate: 0.3rem 0;
+	}
+}
+
+@media (max-width: 760px) {
+	.work__head,
+	.work__body {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.work__body > :not(h2) {
+		grid-column: 1;
+	}
+
+	.work__body > h2 {
+		margin-bottom: var(--space-s);
+	}
+}

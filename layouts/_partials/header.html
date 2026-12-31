@@ -1,0 +1,20 @@
+{{- $home := .IsHome -}}
+{{- $inBlog := or (eq .Section "blog") (eq .Section "tags") (eq .Section "writing") -}}
+{{- $inAbout := eq .RelPermalink "/about/" -}}
+{{- $pre := cond $home "" "/" -}}
+<header class="site-header" data-header>
+	<a class="wordmark" href="/"{{ if $home }} aria-current="page"{{ end }}>{{ hugo.Data.site.name }}</a>
+	<nav class="site-nav" aria-label="Primary">
+		<a href="{{ $pre }}#made">Made</a>
+		<a href="/about/"{{ if $inAbout }} aria-current="page"{{ end }}>About</a>
+		<a href="/blog/"{{ if $inBlog }} aria-current="page"{{ end }}>Blog</a>
+		<a href="{{ $pre }}#contact">Contact</a>
+		<button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
+			<span class="visually-hidden">Dark theme</span>
+			<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+				<circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.25" />
+				<path d="M8 1a7 7 0 0 1 0 14z" fill="currentColor" />
+			</svg>
+		</button>
+	</nav>
+</header>

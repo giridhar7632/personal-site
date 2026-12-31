@@ -1,0 +1,56 @@
+{{- $title := cond .IsHome (printf "%s | %s" site.Title site.Params.tagline) (printf "%s | %s" .Title site.Title) -}}
+{{- $description := .Description | default (cond .IsPage .Summary site.Params.description) | plainify | htmlUnescape | strings.TrimSpace | truncate 200 -}}
+{{- $ogImage := site.Params.ogImage | absURL -}}
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $description }}" />
+<meta name="author" content="{{ site.Params.author }}" />
+<link rel="canonical" href="{{ .Permalink }}" />
+<meta name="theme-color" content="#f7f5f0" />
+
+{{- /* Theme, JS and motion flags before first paint. Hashed into the CSP in _headers. */}}
+{{- with partial "inline-script.html" . }}
+<script>{{ .Content | safeJS }}</script>
+{{- end }}
+
+<link rel="preload" href="/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin />
+
+{{- $shared := slice (resources.Get "css/tokens.css") (resources.Get "css/base.css") }}
+{{- $kind := "blog" -}}
+{{- if .IsHome }}{{ $kind = "home" }}{{ else if eq .Section "work" }}{{ $kind = "work" }}{{ else if eq .RelPermalink "/about/" }}{{ $kind = "about" }}{{ end -}}
+{{- $pageCSS := slice (resources.Get (printf "css/%s.css" $kind)) -}}
+{{- if or (eq $kind "home") (eq $kind "about") }}{{ $pageCSS = slice (resources.Get "css/portrait.css") (resources.Get (printf "css/%s.css" $kind)) }}{{ end -}}
+{{- if eq $kind "blog" }}{{ $pageCSS = slice (resources.Get "css/blog.css") (resources.Get "css/syntax.css") }}{{ end -}}
+{{- $css := $shared | append $pageCSS | resources.Concat (printf "css/%s.bundle.css" $kind) | minify | fingerprint "sha384" }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}" />
+
+<link rel="icon" href="/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+{{- with .AlternativeOutputFormats.Get "rss" }}
+<link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ site.Title }}" />
+{{- else }}
+<link rel="alternate" type="application/rss+xml" href="{{ "rss.xml" | absURL }}" title="{{ site.Title }}" />
+{{- end }}
+
+<meta property="og:locale" content="en_US" />
+<meta property="og:site_name" content="{{ site.Title }}" />
+<meta property="og:type" content="{{ cond .IsPage "article" "website" }}" />
+<meta property="og:url" content="{{ .Permalink }}" />
+<meta property="og:title" content="{{ $title }}" />
+<meta property="og:description" content="{{ $description }}" />
+<meta property="og:image" content="{{ $ogImage }}" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="{{ $title }}" />
+<meta name="twitter:description" content="{{ $description }}" />
+<meta name="twitter:image" content="{{ $ogImage }}" />
+{{- if .IsPage }}
+<meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}" />
+{{- range .Params.tags }}
+<meta property="article:tag" content="{{ . }}" />
+{{- end }}
+{{- end }}

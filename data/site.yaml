@@ -1,0 +1,29 @@
+# Owner details. Links, email and resume are kept from the previous site.
+name: Giridhar Talla
+role: Software engineer
+company:
+  name: HeroFinCorp
+  url: https://herofincorp.com
+email: giridhar.talla5139@gmail.com
+resume: /resume.pdf
+# The opening sentence and the line under it. Markdown links are allowed.
+headline: "Hi, I'm Giridhar, a software engineer at [HeroFinCorp](https://herofincorp.com), building fintech systems."
+lead: "Outside work I build and ship my own apps, join [hackathons](https://devpost.com/@giridhar-talla), and write about code on my [blog](https://medium.com/@giridhartalla)."
+medium_url: https://medium.com/@giridhartalla
+# "Lately on GitHub" reads this user's public repos at build time. Forks, archived repos and the
+# names below are skipped. If GitHub can't be reached, the section is left out.
+github_user: giridhar7632
+lately_count: 3
+lately_exclude: [personal-site, spencer]
+socials:
+  - name: GitHub
+    url: https://github.com/giridhar7632
+  - name: X / Twitter
+    url: https://x.com/giridhar-talla
+  - name: LinkedIn
+    url: https://www.linkedin.com/in/giridhar-talla/
+  - name: Devpost
+    url: https://devpost.com/@giridhar-talla
+  - name: Medium
+    url: https://medium.com/@giridhartalla
+source: https://github.com/giridhar7632/personal-site

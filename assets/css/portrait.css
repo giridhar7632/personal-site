@@ -1,0 +1,46 @@
+/* ==========================================================================
+   The portrait, shared by the home page and the About page.
+   The photo is printed as halftone dots by a small script (assets/js/main.ts).
+   Under the cursor the dots take the photo's colors. The plain photo underneath is the fallback.
+   ========================================================================== */
+
+.portrait__frame {
+	position: relative;
+	aspect-ratio: 1;
+	overflow: hidden;
+	border-radius: 50%;
+	background: var(--paper-2);
+}
+
+.portrait--rect .portrait__frame {
+	aspect-ratio: 4 / 5;
+	border-radius: 4px;
+}
+
+.portrait img,
+.portrait canvas {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+[data-theme='dark'] .portrait img {
+	filter: brightness(0.86) contrast(1.05);
+}
+
+.portrait canvas {
+	opacity: 0;
+	transition: opacity 0.5s ease;
+}
+
+.portrait.is-live canvas {
+	opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.portrait canvas {
+		transition: none;
+	}
+}

@@ -1,0 +1,11 @@
+{{- $site := hugo.Data.site -}}
+<footer class="site-footer">
+	<div class="wrap site-footer__grid label">
+		<p>&copy; {{ now.Year }} {{ $site.name }}. Set in Instrument Serif, Geist and Geist Mono.</p>
+		<ul role="list">
+			<li><a href="{{ $site.resume }}">Resume</a></li>
+			<li><a href="/rss.xml">RSS</a></li>
+			<li><a href="{{ $site.source }}" rel="noopener" target="_blank">Source</a></li>
+		</ul>
+	</div>
+</footer>

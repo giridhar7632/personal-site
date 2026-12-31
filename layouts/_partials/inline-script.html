@@ -1,0 +1,8 @@
+{{- /*
+  Returns the minified inline theme script. Used by head.html and the CSP in _headers.
+  `hugo --minify` re-minifies inline JS inside HTML and renames variables, which would
+  break the CSP hash. Minifying twice gives a fixed point the HTML minifier leaves alone.
+*/ -}}
+{{- $s := resources.Get "js/inline/theme.js" | minify -}}
+{{- $s = $s | resources.Copy "js/inline/theme.2.js" | minify | fingerprint "sha256" -}}
+{{- return $s -}}

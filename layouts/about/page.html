@@ -1,0 +1,34 @@
+{{ define "main" }}
+{{- $site := hugo.Data.site -}}
+<article class="wrap about">
+	<header class="about__head">
+		<h1>{{ .Title }}</h1>
+	</header>
+	<div class="about__grid">
+		{{- with resources.Get "images/me-bnw.png" }}
+		{{- $mono := . }}
+		{{- $a := $mono.Fill "480x600 Center webp q82" }}{{ $b := $mono.Fill "800x1000 Center webp q82" }}
+		{{- with resources.Get "images/me.png" }}{{ $tex := .Fill "640x800 Center jpg q88" }}
+		<figure class="portrait portrait--rect" data-portrait data-texture="{{ $tex.RelPermalink }}" data-cell="2.4">
+			<div class="portrait__frame">
+				<img class="portrait__base" src="{{ $b.RelPermalink }}" srcset="{{ $a.RelPermalink }} 480w, {{ $b.RelPermalink }} 800w" sizes="(min-width: 48rem) 22rem, 16rem" width="{{ $b.Width }}" height="{{ $b.Height }}" alt="{{ $site.name }}" fetchpriority="high" decoding="async" />
+				<canvas aria-hidden="true"></canvas>
+			</div>
+		</figure>
+		{{- end }}
+		{{- end }}
+		<div class="about__text">
+			{{ .Content }}
+			<ul class="about__links label" role="list">
+				<li><a href="mailto:{{ $site.email }}">Email</a></li>
+				<li><a href="{{ $site.resume }}">Resume</a></li>
+				{{- range $site.socials }}
+				<li><a href="{{ .url }}" rel="noopener me" target="_blank">{{ .name }}</a></li>
+				{{- end }}
+			</ul>
+		</div>
+	</div>
+</article>
+{{ end }}
+
+{{ define "scripts" }}{{ partial "main-script.html" . }}{{ end }}

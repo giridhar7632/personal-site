@@ -1,0 +1,41 @@
+{{ define "main" }}
+{{- $site := hugo.Data.site -}}
+{{- $posts := partial "all-posts.html" . -}}
+{{- $years := slice -}}
+{{- range $posts }}{{ $years = $years | append .year }}{{ end -}}
+<div class="wrap blog">
+	<header class="blog-header">
+		<p class="label blog-header__eyebrow">{{ .Title }}</p>
+		<h1 class="blog-header__title">{{ .Params.heading | default .Title }}</h1>
+		{{ with .Content }}<div class="blog-header__intro">{{ . }}</div>{{ end }}
+		<p class="label blog-header__links">
+			<a href="/blog/tags/">All tags</a>
+			<span aria-hidden="true">/</span>
+			<a href="/rss.xml">RSS feed</a>
+			<span aria-hidden="true">/</span>
+			<a href="{{ $site.medium_url }}" rel="noopener" target="_blank">More on Medium</a>
+		</p>
+	</header>
+	{{ range uniq $years }}
+		{{- $y := . }}
+		<section class="year" aria-labelledby="year-{{ $y }}">
+			<h2 class="label year__label" id="year-{{ $y }}">{{ $y }}</h2>
+			{{ partial "post-list.html" (where $posts "year" $y) }}
+		</section>
+	{{ else }}
+		<p class="blog-empty">Nothing published yet.</p>
+	{{ end }}
+
+	<section class="year" aria-labelledby="year-elsewhere">
+		<h2 class="label year__label" id="year-elsewhere">Elsewhere</h2>
+		<ol class="post-list" role="list">
+			<li class="post-list__item">
+				<a class="post-list__link" href="/writing/">
+					<span class="post-list__title">Articles for other publications{{ partial "arrow.html" "e" }}</span>
+					<span class="label post-list__date">{{ len hugo.Data.writings }} articles</span>
+				</a>
+			</li>
+		</ol>
+	</section>
+</div>
+{{ end }}

@@ -1,0 +1,3 @@
+{{- /* The one script for pages with a portrait or project previews (home and About). */ -}}
+{{- $js := resources.Get "js/main.ts" | js.Build (dict "targetPath" "js/main.js" "format" "esm" "minify" hugo.IsProduction "target" "es2020") | fingerprint -}}
+<script type="module" src="{{ $js.RelPermalink }}"></script>

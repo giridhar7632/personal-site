@@ -1,0 +1,25 @@
+# Articles written for other publications while in college.
+- title: How edge functions move your back end close to your front end
+  publication: Stack Overflow Blog
+  link: https://stackoverflow.blog/2023/02/23/how-edge-functions-move-your-back-end-close-to-your-front-end/
+- title: "Why solve a problem twice? Design patterns let you apply existing solutions to your code"
+  publication: Stack Overflow Blog
+  link: https://stackoverflow.blog/2021/10/13/why-solve-a-problem-twice-design-patterns-let-you-apply-existing-solutions-to-your-code/
+- title: Configuring PostgreSQL as Auth0 Custom Database
+  publication: Auth0 Blog
+  link: https://auth0.com/blog/configuring-postgresql-as-auth0-custom-database/
+- title: Strategy Design Pattern in Python
+  publication: Auth0 Blog
+  link: https://auth0.com/blog/strategy-design-pattern-in-python/
+- title: How to Build a Full Stack Content Management System using Next.js, Xata, and Cloudinary
+  publication: Hackmamba
+  link: https://dev.to/hackmamba/how-to-build-a-full-stack-content-management-system-using-nextjs-xata-and-cloudinary-iaa
+- title: Build a Jamstack Full-stack Application
+  publication: Hackmamba
+  link: https://dev.to/hackmamba/build-a-full-stack-jamstack-application-5apm
+- title: How Lee Robinson created his Guestbook, and you can do it too
+  publication: Bejamas
+  link: https://bejamas.io/blog/how-to-create-a-guestbook/
+- title: Memory Game
+  publication: Hack Club Workshops
+  link: https://workshops.hackclub.com/memory_game/

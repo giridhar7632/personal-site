@@ -1,0 +1,45 @@
+{{ define "main" }}
+{{- $headings := findRE `<h[23][\s>]` .Content -}}
+{{- $toc := .TableOfContents | replaceRE `</?nav[^>]*>` "" | safeHTML -}}
+{{- $showToc := and (ne .Params.toc false) (ge (len $headings) site.Params.tocMinHeadings) -}}
+<article class="wrap post{{ if $showToc }} post--toc{{ end }}">
+	<header class="post__header">
+		<a class="label post__back" href="/blog/">
+			<svg class="arrow arrow--back" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M10 6H2.5M6 2.5 2.5 6 6 9.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="square"/></svg>
+			Blog
+		</a>
+		<h1 class="post__title">{{ .Title }}</h1>
+		{{ with .Description }}<p class="post__lede">{{ . }}</p>{{ end }}
+		{{ partial "post-meta.html" . }}
+	</header>
+
+	<div class="post__body">
+		{{ if $showToc }}
+			<nav class="toc toc--side" aria-label="Table of contents">
+				<p class="label toc__title">Contents</p>
+				{{ $toc }}
+			</nav>
+			<details class="toc toc--inline">
+				<summary class="label">Contents</summary>
+				{{ $toc }}
+			</details>
+		{{ end }}
+		<div class="prose">
+			{{ .Content }}
+		</div>
+	</div>
+
+	{{- $newer := "" }}{{ $older := "" }}
+	{{- range slice .PrevInSection .NextInSection }}
+		{{- with . }}
+			{{- if .Date.After $.Date }}{{ $newer = . }}{{ else }}{{ $older = . }}{{ end }}
+		{{- end }}
+	{{- end }}
+	{{ if or $newer $older }}
+	<nav class="pager" aria-label="More posts">
+		{{ with $older }}<a class="pager__link" href="{{ .RelPermalink }}" rel="prev"><span class="label">Older</span><span class="pager__title">{{ .Title }}</span></a>{{ end }}
+		{{ with $newer }}<a class="pager__link pager__link--next" href="{{ .RelPermalink }}" rel="next"><span class="label">Newer</span><span class="pager__title">{{ .Title }}</span></a>{{ end }}
+	</nav>
+	{{ end }}
+</article>
+{{ end }}
