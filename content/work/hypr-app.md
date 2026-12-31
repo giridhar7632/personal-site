@@ -7,7 +7,7 @@ stack: [Python, FastAPI, FinBERT, Docker, Supabase (PostgreSQL), Next.js, SSE, W
 links:
   - { name: Live app, url: "https://hypr-app.vercel.app/" }
   - { name: Source, url: "https://github.com/giridhar7632/hypr-app" }
-weight: 1
+weight: 3
 ---
 ## How it works
 

@@ -7,7 +7,7 @@ stack: [TypeScript, Next.js, Gemini API, Zod, Firebase Auth, Firestore]
 links:
   - { name: Live app, url: "https://formulate-six.vercel.app/" }
   - { name: Source, url: "https://github.com/giridhar7632/FormUlate" }
-weight: 2
+weight: 4
 ---
 ## How it works
 

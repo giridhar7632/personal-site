@@ -1,5 +1,15 @@
 # Things I've made, newest first. Every product has a page at /work/<slug>/ (content/work/<slug>.md).
 # A screenshot named <slug>.png in assets/images/products/ shows on that page and in the hover preview.
+- title: Spencer
+  slug: spencer
+  year: 2026
+  line: Logs an expense in a few seconds, even offline. Made for UPI, card and cash.
+  page: true
+- title: hobit-x
+  slug: hobit-x
+  year: 2026
+  line: hobit, rebuilt to work offline and keep your habits on your phone.
+  page: true
 - title: hypr-app
   slug: hypr-app
   year: 2025
@@ -14,14 +24,4 @@
   slug: farmware
   year: 2024
   line: Soil moisture from satellite imagery. Built in a 48-hour hackathon with a team.
-  page: true
-- title: hobit
-  slug: hobit
-  year: 2024
-  line: Tracks bite-sized habits and reminds you.
-  page: true
-- title: Scrapbook
-  slug: scrapbook
-  year: 2021
-  line: A private place for daily memories.
   page: true

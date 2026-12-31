@@ -8,7 +8,7 @@ links:
   - { name: Live app, url: "https://farmware-xi.vercel.app" }
   - { name: Demo video, url: "https://devpost.com/software/farmware-omy1wa" }
   - { name: Source, url: "https://github.com/giridhar7632/farmware" }
-weight: 3
+weight: 5
 ---
 ## How it works
 
