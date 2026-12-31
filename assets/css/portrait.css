@@ -1,7 +1,7 @@
 /* ==========================================================================
    The portrait, shared by the home page and the About page.
    The photo is printed as halftone dots by a small script (assets/js/main.ts).
-   Under the cursor the dots take the photo's colors. The plain photo underneath is the fallback.
+   Under the cursor a lens shows the photo's real colors on a dark ground. The plain photo underneath is the fallback.
    ========================================================================== */
 
 .portrait__frame {

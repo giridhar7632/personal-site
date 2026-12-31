@@ -67,6 +67,7 @@
 	--accent: #c43d24;
 	--selection: #f3c9bf;
 	--dot: #3f8a4f;
+	--lens: #141311;
 
 	/* ---- Type ---- */
 	--font-display: 'Instrument Serif', 'Instrument Serif Fallback', Georgia, serif;
@@ -116,4 +117,5 @@
 	--accent: #ef6a4c;
 	--selection: #5a2a20;
 	--dot: #6fc283;
+	--lens: #0b0a09;
 }

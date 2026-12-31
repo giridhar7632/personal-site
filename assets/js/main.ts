@@ -7,9 +7,9 @@ const still = matchMedia('(prefers-reduced-motion: reduce)');
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
 // ---- Halftone ---------------------------------------------------------------
-// The photo is printed as ink dots on a rotated grid, sized by tone. Inside the hover circle each dot takes
-// the photo's color at that spot. One photo drives both the sizes and the colors.
-// Colors of the ink and the paper come from the page's --ink and --paper.
+// The photo is printed as ink dots on a rotated grid, sized by tone. Under the cursor a round lens shows the
+// photo another way: real colors on a dark ground, where the gaps between the dots pull the face down to its
+// real brightness. One photo drives both. Colors of the ink and the paper come from --ink, --paper and --lens.
 
 const VS = 'attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
 
@@ -18,7 +18,7 @@ varying vec2 v;
 uniform sampler2D img;
 uniform vec2 res, mouse;
 uniform float cell, dark, k;
-uniform vec3 ink, paper;
+uniform vec3 ink, paper, lens;
 const vec3 W = vec3(.299, .587, .114);
 void main(){
 	vec2 px = v * res;
@@ -31,15 +31,25 @@ void main(){
 	vec3 tc = texture2D(img, clamp(at / res, 0., 1.)).rgb;
 	float g = dot(tc, W);
 	float l = clamp((g - .5) * 1.3 + .6, 0., 1.);
-	// Light theme: dark ink on paper, so dots grow where the photo is dark.
+	float d = length(q - center);
+
+	// How far into the lens this dot sits: 1 at the center, fading to 0 over a wide soft edge.
+	float R = res.x * .5;
+	float t = 1. - smoothstep(0., R, length(at - mouse * res));
+	float reveal = k * t * t * (3. - 2. * t);
+
+	// Resting picture. Light theme: dark ink on paper, so dots grow where the photo is dark.
 	// Dark theme: light ink on dark paper, so dots grow where the photo is light.
 	float cover = mix(1. - l, l * .9, dark);
 	float r = sqrt(cover) * .66 * cell;
-	float dotm = 1. - smoothstep(r - .8, r + .8, length(q - center));
-	// Under the cursor each dot simply takes the photo's color at that spot.
-	float R = res.x * .42;
-	float reveal = k * (1. - smoothstep(R * .5, R, length(at - mouse * res)));
-	gl_FragColor = vec4(mix(paper, mix(ink, tc, reveal), dotm), 1.);
+	vec3 rest = mix(paper, ink, 1. - smoothstep(r - .8, r + .8, d));
+
+	// The lens: dots in the photo's real colors on a dark ground, sized by brightness.
+	float lr = sqrt(l * .9) * .66 * cell;
+	vec3 lit = mix(lens, tc, 1. - smoothstep(lr - .8, lr + .8, d));
+
+	// Both pictures keep the photo's brightness, so fading one into the other over a wide edge stays clean.
+	gl_FragColor = vec4(mix(rest, lit, reveal), 1.);
 }`;
 
 function cssColor(el: Element, name: string): [number, number, number] {
@@ -105,6 +115,7 @@ async function portrait(fig: HTMLElement) {
 		gl.uniform1f(u('dark'), document.documentElement.dataset.theme === 'dark' ? 1 : 0);
 		gl.uniform3fv(u('ink'), cssColor(fig, '--ink'));
 		gl.uniform3fv(u('paper'), cssColor(fig, '--paper'));
+		gl.uniform3fv(u('lens'), cssColor(fig, '--lens'));
 		gl.uniform2f(u('mouse'), mx, my);
 		gl.uniform1f(u('k'), k);
 		gl.drawArrays(gl.TRIANGLES, 0, 3);
