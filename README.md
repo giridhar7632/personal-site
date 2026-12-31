@@ -3,11 +3,11 @@
 Personal site of Giridhar Talla. Built with [Hugo](https://gohugo.io) (extended, v0.163.1), deployed on Cloudflare Pages.
 
 ```sh
-npm ci            # Playwright for `npm run og`; the site itself has no dependencies
-npm run dev       # hugo server at http://localhost:1313
-npm run build     # hugo --gc --minify, output in public/
-npm run check     # strict build, fails on any warning
-npm run og        # regenerate the share image and favicons
+hugo server -D                # local server at http://localhost:1313
+hugo --gc --minify            # build, output in public/
+hugo --gc --minify --panicOnWarning --printPathWarnings --destination /tmp/site-check
+                              # strict build, fails on any warning
+node scripts/og-image.mjs     # regenerate the share image and favicons (needs Google Chrome)
 ```
 
 ## Where things live
